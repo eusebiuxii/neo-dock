@@ -17,6 +17,11 @@
     <value nick="line" value="2"/>
     <value nick="none" value="3"/>
   </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.apps-button-return">
+    <value nick="previous" value="0"/>
+    <value nick="overview" value="1"/>
+    <value nick="desktop" value="2"/>
+  </enum>
   <enum id="org.gnome.shell.extensions.neo-dock.click">
     <value nick="cycle" value="0"/>
     <value nick="minimize" value="1"/>
@@ -158,6 +163,10 @@
       <default>true</default>
       <summary>Put the app grid button at the start of the dock</summary>
     </key>
+    <key name="apps-button-return" enum="org.gnome.shell.extensions.neo-dock.apps-button-return">
+      <default>'previous'</default>
+      <summary>Where the app grid button goes when the app grid is open</summary>
+    </key>
     <key name="show-labels" type="b">
       <default>true</default>
       <summary>Show app names on hover</summary>
@@ -175,6 +184,10 @@
     <key name="indicator" enum="org.gnome.shell.extensions.neo-dock.indicator">
       <default>'dots'</default>
       <summary>Running indicator style</summary>
+    </key>
+    <key name="show-separators" type="b">
+      <default>true</default>
+      <summary>Show lines between pinned apps, running apps and widgets</summary>
     </key>
     <key name="custom-opacity" type="b">
       <default>false</default>

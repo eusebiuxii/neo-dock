@@ -22,7 +22,7 @@ const APPEARANCE_KEYS = new Set([
 ]);
 // Read when they are needed, so changing them needs no rebuild.
 const LIVE_KEYS = new Set([
-    'click-action', 'scroll-action', 'show-delay', 'hide-delay', 'animation-time',
+    'apps-button-return', 'click-action', 'scroll-action', 'show-delay', 'hide-delay', 'animation-time',
 ]);
 
 export default class NeoDockExtension extends Extension {

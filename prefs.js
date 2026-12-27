@@ -103,8 +103,15 @@ export default class NeoDockPreferences extends ExtensionPreferences {
         const button = addGroup(page, _('App grid button'));
         button.add(switchRow(settings, 'show-apps-button', _('Show the button')));
         const first = switchRow(settings, 'apps-button-first', _('Put it first'));
-        settings.bind('show-apps-button', first, 'sensitive', Gio.SettingsBindFlags.GET);
-        button.add(first);
+        const back = comboRow(settings, 'apps-button-return', _('Clicking it again goes to'), [
+            ['previous', _('Where you came from')],
+            ['overview', _('The overview')],
+            ['desktop', _('The desktop')],
+        ]);
+        for (const row of [first, back]) {
+            settings.bind('show-apps-button', row, 'sensitive', Gio.SettingsBindFlags.GET);
+            button.add(row);
+        }
 
         const windows = addGroup(page, _('Windows'));
         windows.add(switchRow(settings, 'isolate-workspaces', _('Current workspace only')));
@@ -136,6 +143,10 @@ export default class NeoDockPreferences extends ExtensionPreferences {
             ['dots', _('Dots')], ['dashes', _('Dashes')],
             ['line', _('Line')], ['none', _('None')],
         ]));
+
+        const sections = addGroup(page, _('Sections'));
+        sections.add(switchRow(settings, 'show-separators', _('Lines between sections'),
+            _('Separates pinned apps, running apps and widgets')));
 
         const corners = addGroup(page, _('Corners'),
             _('Without a custom radius, the corners follow the curve of the icons inside.'));
