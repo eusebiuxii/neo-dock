@@ -3,6 +3,7 @@
   "name": "Neo Dock",
   "description": "A dock for your desktop and the GNOME overview. Pinned and running apps, smart hiding and simple appearance settings.",
   "shell-version": ["51"],
+  "session-modes": ["user", "classic", "ubuntu"],
   "settings-schema": "org.gnome.shell.extensions.neo-dock",
   "version-name": "0.1",
   "url": ""

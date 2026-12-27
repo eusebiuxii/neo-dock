@@ -180,3 +180,6 @@
 .neo-dock-menu-time {
   font-feature-settings: "tnum";
 }
+.neo-dock-menu-volume-icon {
+  icon-size: 16px;
+}

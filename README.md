@@ -9,10 +9,11 @@ overview, where it takes the place of GNOME's dash.
 - Follows the shell theme, with optional custom opacity and colour
 - Squircle or round corners that follow the curve of the icons inside
 - Music widget: album cover, visualizer, optional title and buttons, and a
-  menu with seeking, shuffle, repeat and player choice
+  menu with seeking, the player's own volume, shuffle, repeat and player choice
 - Works with Blur My Shell (use its Dash settings)
 
-Requires GNOME 51. The visualizer needs [cava](https://github.com/karlstav/cava).
+Requires GNOME 51. The visualizer needs [cava](https://github.com/karlstav/cava),
+and `pactl` to listen to a single app.
 
 ## Install
 
@@ -40,8 +41,13 @@ not turn it on in your session.
 | `lib/overlap.js` | Detects windows covering the dock |
 | `lib/background.js` | Squircle background and corner radii |
 | `lib/widgets/` | Dock widgets; list new ones in `index.js` |
-| `lib/mpris.js`, `lib/cover.js`, `lib/visualizer.js` | Used by the music widget |
+| `lib/mpris.js`, `lib/cover.js`, `lib/visualizer.js`, `lib/appAudio.js` | Used by the music widget |
+| `lib/webApps.js` | Recognises web apps such as YouTube Music |
 | `prefs.js`, `lib/prefs/` | Settings window; list new widgets in `lib/prefs/widgets.js` too |
+
+GNOME loads extensions one by one, those with the most `session-modes` first.
+Listing the desktop modes in `metadata.json` makes the dock appear about two
+seconds sooner at login when many extensions are installed.
 
 Defaults, including what the reset buttons go back to, are in `schemas/`.
 

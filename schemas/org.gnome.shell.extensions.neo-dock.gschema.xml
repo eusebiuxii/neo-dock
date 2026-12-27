@@ -223,7 +223,7 @@
     </key>
     <key name="music-player" type="s">
       <default>''</default>
-      <summary>Desktop entry of the only player to follow, or empty for any</summary>
+      <summary>Desktop entry of the only app to show and listen to, or empty for any</summary>
     </key>
     <key name="music-show-cover" type="b">
       <default>true</default>

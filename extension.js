@@ -53,7 +53,7 @@ export default class NeoDockExtension extends Extension {
                 this._queueRebuild();
         }, this);
 
-        this._rebuild();
+        this._rebuild(true);
     }
 
     disable() {
@@ -93,11 +93,11 @@ export default class NeoDockExtension extends Extension {
             GLib.source_remove(this._widgetRebuildId);
         this._widgetRebuildId = GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, 150, () => {
             this._widgetRebuildId = 0;
-            this._docks.forEach(dock => dock.rebuildWidgets());
+            this._docks.forEach(dock => dock.loadWidgets());
         });
     }
 
-    _rebuild() {
+    _rebuild(slideIn = false) {
         this._destroyDocks();
         this._monitorsKey = this._describeMonitors();
 
@@ -113,7 +113,9 @@ export default class NeoDockExtension extends Extension {
         this._notified = false;
 
         this._docks = this._pickMonitors().map(
-            monitor => new Dock(this._settings, monitor, () => this.openPreferences()));
+            monitor => new Dock(this._settings, monitor, {
+                slideIn, openPreferences: () => this.openPreferences(),
+            }));
         if (this._docks.length > 0)
             this._overview = new OverviewIntegration(this._docks);
     }
