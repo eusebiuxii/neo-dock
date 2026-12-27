@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <!-- The defaults below are also what the reset buttons in the settings go back to. -->
+  <enum id="org.gnome.shell.extensions.neo-dock.visibility">
+    <value nick="smart" value="0"/>
+    <value nick="auto-hide" value="1"/>
+    <value nick="always" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.overlap">
+    <value nick="all-windows" value="0"/>
+    <value nick="focused-app" value="1"/>
+    <value nick="maximized" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.indicator">
+    <value nick="dots" value="0"/>
+    <value nick="dashes" value="1"/>
+    <value nick="line" value="2"/>
+    <value nick="none" value="3"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.click">
+    <value nick="cycle" value="0"/>
+    <value nick="minimize" value="1"/>
+    <value nick="focus" value="2"/>
+    <value nick="new-window" value="3"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.scroll">
+    <value nick="workspace" value="0"/>
+    <value nick="cycle" value="1"/>
+    <value nick="none" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.corner-shape">
+    <value nick="squircle" value="0"/>
+    <value nick="round" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-visibility">
+    <value nick="playing" value="0"/>
+    <value nick="open" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-visualizer-style">
+    <value nick="bars" value="0"/>
+    <value nick="mirrored" value="1"/>
+    <value nick="wave" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-visualizer-color">
+    <value nick="cover" value="0"/>
+    <value nick="accent" value="1"/>
+    <value nick="text" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-visualizer-response">
+    <value nick="snappy" value="0"/>
+    <value nick="balanced" value="1"/>
+    <value nick="smooth" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-visualizer-frame-rate">
+    <value nick="fps-60" value="60"/>
+    <value nick="fps-30" value="30"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-missing-cover">
+    <value nick="keep" value="0"/>
+    <value nick="default" value="1"/>
+    <value nick="player" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-click">
+    <value nick="play-pause" value="0"/>
+    <value nick="next" value="1"/>
+    <value nick="open-app" value="2"/>
+    <value nick="menu" value="3"/>
+    <value nick="none" value="4"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.neo-dock.music-scroll">
+    <value nick="volume" value="0"/>
+    <value nick="track" value="1"/>
+    <value nick="dock" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.neo-dock" path="/org/gnome/shell/extensions/neo-dock/">
+    <key name="all-monitors" type="b">
+      <default>false</default>
+      <summary>Show a dock on every monitor</summary>
+    </key>
+    <key name="monitor" type="s">
+      <default>''</default>
+      <summary>Connector of the monitor to use, or empty for the primary one</summary>
+    </key>
+    <key name="icon-size" type="i">
+      <range min="16" max="128"/>
+      <default>52</default>
+      <summary>Largest icon size; icons shrink when space runs out</summary>
+    </key>
+    <key name="length-limit" type="d">
+      <range min="0.3" max="1.0"/>
+      <default>0.9</default>
+      <summary>Largest share of the screen edge the dock may cover</summary>
+    </key>
+    <key name="extend" type="b">
+      <default>false</default>
+      <summary>Stretch the dock along the whole screen edge</summary>
+    </key>
+
+    <key name="visibility" enum="org.gnome.shell.extensions.neo-dock.visibility">
+      <default>'smart'</default>
+      <summary>When the dock is visible</summary>
+    </key>
+    <key name="overlap" enum="org.gnome.shell.extensions.neo-dock.overlap">
+      <default>'all-windows'</default>
+      <summary>Which windows make the dock hide in smart mode</summary>
+    </key>
+    <key name="require-pressure" type="b">
+      <default>true</default>
+      <summary>Push against the screen edge to reveal the dock</summary>
+    </key>
+    <key name="pressure-threshold" type="i">
+      <range min="10" max="500"/>
+      <default>100</default>
+      <summary>How hard to push, in pixels</summary>
+    </key>
+    <key name="reveal-in-fullscreen" type="b">
+      <default>false</default>
+      <summary>Allow revealing the dock over fullscreen windows</summary>
+    </key>
+    <key name="show-delay" type="i">
+      <range min="0" max="2000"/>
+      <default>250</default>
+      <summary>Delay before revealing the dock, in milliseconds</summary>
+    </key>
+    <key name="hide-delay" type="i">
+      <range min="0" max="2000"/>
+      <default>200</default>
+      <summary>Delay before hiding the dock, in milliseconds</summary>
+    </key>
+    <key name="animation-time" type="i">
+      <range min="0" max="1000"/>
+      <default>200</default>
+      <summary>Slide animation length, in milliseconds</summary>
+    </key>
+
+    <key name="show-pinned" type="b">
+      <default>true</default>
+      <summary>Show pinned apps</summary>
+    </key>
+    <key name="show-running" type="b">
+      <default>true</default>
+      <summary>Show running apps that are not pinned</summary>
+    </key>
+    <key name="isolate-workspaces" type="b">
+      <default>false</default>
+      <summary>Only count windows on the current workspace</summary>
+    </key>
+    <key name="isolate-monitors" type="b">
+      <default>false</default>
+      <summary>Only count windows on the dock's monitor</summary>
+    </key>
+    <key name="show-apps-button" type="b">
+      <default>true</default>
+      <summary>Show the button that opens the app grid</summary>
+    </key>
+    <key name="apps-button-first" type="b">
+      <default>true</default>
+      <summary>Put the app grid button at the start of the dock</summary>
+    </key>
+    <key name="show-labels" type="b">
+      <default>true</default>
+      <summary>Show app names on hover</summary>
+    </key>
+
+    <key name="click-action" enum="org.gnome.shell.extensions.neo-dock.click">
+      <default>'cycle'</default>
+      <summary>What clicking the focused app does</summary>
+    </key>
+    <key name="scroll-action" enum="org.gnome.shell.extensions.neo-dock.scroll">
+      <default>'workspace'</default>
+      <summary>What scrolling over the dock does</summary>
+    </key>
+
+    <key name="indicator" enum="org.gnome.shell.extensions.neo-dock.indicator">
+      <default>'dots'</default>
+      <summary>Running indicator style</summary>
+    </key>
+    <key name="custom-opacity" type="b">
+      <default>false</default>
+      <summary>Use a custom background opacity</summary>
+    </key>
+    <key name="opacity" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.8</default>
+      <summary>Background opacity</summary>
+    </key>
+    <key name="custom-color" type="b">
+      <default>false</default>
+      <summary>Use a custom background colour</summary>
+    </key>
+    <key name="color" type="s">
+      <default>'rgb(36,36,40)'</default>
+      <summary>Background colour</summary>
+    </key>
+
+    <key name="corner-shape" enum="org.gnome.shell.extensions.neo-dock.corner-shape">
+      <default>'squircle'</default>
+      <summary>Shape of the dock corners</summary>
+    </key>
+    <key name="custom-radius" type="b">
+      <default>false</default>
+      <summary>Use a custom corner radius instead of matching the icons</summary>
+    </key>
+    <key name="radius" type="i">
+      <range min="0" max="48"/>
+      <default>22</default>
+      <summary>Corner radius of the dock</summary>
+    </key>
+
+    <key name="music-enabled" type="b">
+      <default>true</default>
+      <summary>Show the music widget</summary>
+    </key>
+    <key name="music-visibility" enum="org.gnome.shell.extensions.neo-dock.music-visibility">
+      <default>'playing'</default>
+      <summary>When the music widget is visible</summary>
+    </key>
+    <key name="music-pause-timeout" type="i">
+      <range min="0" max="600"/>
+      <default>30</default>
+      <summary>Seconds to keep the widget after pausing</summary>
+    </key>
+    <key name="music-player" type="s">
+      <default>''</default>
+      <summary>Desktop entry of the only player to follow, or empty for any</summary>
+    </key>
+    <key name="music-show-cover" type="b">
+      <default>true</default>
+      <summary>Show the album cover</summary>
+    </key>
+    <key name="music-missing-cover" enum="org.gnome.shell.extensions.neo-dock.music-missing-cover">
+      <default>'keep'</default>
+      <summary>What to show while a song has no album cover</summary>
+    </key>
+    <key name="music-show-visualizer" type="b">
+      <default>true</default>
+      <summary>Show the visualizer</summary>
+    </key>
+    <key name="music-show-title" type="b">
+      <default>false</default>
+      <summary>Show the title and artist</summary>
+    </key>
+    <key name="music-title-width" type="i">
+      <range min="60" max="400"/>
+      <default>140</default>
+      <summary>Width of the title</summary>
+    </key>
+    <key name="music-show-controls" type="b">
+      <default>false</default>
+      <summary>Show playback buttons in the dock</summary>
+    </key>
+    <key name="music-visualizer-style" enum="org.gnome.shell.extensions.neo-dock.music-visualizer-style">
+      <default>'mirrored'</default>
+      <summary>Visualizer style</summary>
+    </key>
+    <key name="music-visualizer-bars" type="i">
+      <range min="4" max="32"/>
+      <default>10</default>
+      <summary>Number of visualizer bars</summary>
+    </key>
+    <key name="music-visualizer-color" enum="org.gnome.shell.extensions.neo-dock.music-visualizer-color">
+      <default>'cover'</default>
+      <summary>Visualizer colour</summary>
+    </key>
+    <key name="music-visualizer-response" enum="org.gnome.shell.extensions.neo-dock.music-visualizer-response">
+      <default>'balanced'</default>
+      <summary>How quickly the visualizer reacts</summary>
+    </key>
+    <key name="music-visualizer-frame-rate" enum="org.gnome.shell.extensions.neo-dock.music-visualizer-frame-rate">
+      <default>'fps-30'</default>
+      <summary>How often the visualizer is redrawn</summary>
+    </key>
+    <key name="music-click" enum="org.gnome.shell.extensions.neo-dock.music-click">
+      <default>'menu'</default>
+      <summary>Left click action</summary>
+    </key>
+    <key name="music-right-click" enum="org.gnome.shell.extensions.neo-dock.music-click">
+      <default>'play-pause'</default>
+      <summary>Right click action</summary>
+    </key>
+    <key name="music-middle-click" enum="org.gnome.shell.extensions.neo-dock.music-click">
+      <default>'open-app'</default>
+      <summary>Middle click action</summary>
+    </key>
+    <key name="music-scroll" enum="org.gnome.shell.extensions.neo-dock.music-scroll">
+      <default>'volume'</default>
+      <summary>Scroll action</summary>
+    </key>
+    <key name="music-seek-step" type="i">
+      <range min="1" max="120"/>
+      <default>10</default>
+      <summary>Seconds to jump when seeking</summary>
+    </key>
+  </schema>
+</schemalist>

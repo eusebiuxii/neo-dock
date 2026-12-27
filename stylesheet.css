@@ -1,0 +1,182 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Colours come from the shell theme's #dash rules. These rules only adapt the
+ * spacing. Icons keep their padding all the way to the screen
+ * edge, so they can be clicked with the pointer pushed against it. */
+
+#dash.neo-dock {
+  padding: 0;
+}
+#dash.neo-dock .placeholder {
+  background-color: rgba(127, 127, 127, 0.3);
+  border-radius: 12px;
+}
+/* The theme paints opaque tiles behind icons to match its own dash. Ours must
+ * stay see-through, or a transparent or blurred dock would show dark squares. */
+#dash.neo-dock .dash-item-container .show-apps .overview-icon,
+#dash.neo-dock .dash-item-container .overview-tile .overview-icon {
+  background-color: transparent;
+}
+#dash.neo-dock .dash-item-container .overview-tile.neo-dock-focused .overview-icon {
+  background-color: rgba(127, 127, 127, 0.25);
+}
+#dash.neo-dock .dash-item-container .show-apps:hover .overview-icon,
+#dash.neo-dock .dash-item-container .overview-tile:hover .overview-icon,
+#dash.neo-dock .dash-item-container .show-apps:focus .overview-icon,
+#dash.neo-dock .dash-item-container .overview-tile:focus .overview-icon,
+#dash.neo-dock .dash-item-container .show-apps:checked .overview-icon,
+#dash.neo-dock .dash-item-container .overview-tile:checked .overview-icon {
+  background-color: rgba(127, 127, 127, 0.35);
+}
+#dash.neo-dock .dash-item-container .show-apps:active .overview-icon,
+#dash.neo-dock .dash-item-container .overview-tile:active .overview-icon {
+  background-color: rgba(127, 127, 127, 0.5);
+}
+
+.neo-dock-indicators {
+  spacing: 3px;
+}
+.neo-dock-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 5px;
+  background-color: #fafafb;
+}
+.neo-dock-indicators.dashes .neo-dock-indicator {
+  width: 9px;
+  height: 3px;
+}
+.neo-dock-indicators.line .neo-dock-indicator {
+  width: 24px;
+  height: 3px;
+}
+
+#dash.neo-dock .neo-dock-widget {
+  padding: 6px 2px 18px 2px;
+}
+#dash.neo-dock.neo-dock-extended .neo-dock-widget {
+  padding: 6px 2px;
+}
+#dash.neo-dock .placeholder {
+  margin: 0 2px 12px 2px;
+}
+#dash.neo-dock .neo-dock-content {
+  padding: 0 4px;
+}
+#dash.neo-dock .dash-background {
+  margin: 0 0 12px 0;
+  padding: 0;
+}
+#dash.neo-dock .dash-item-container .show-apps,
+#dash.neo-dock .dash-item-container .overview-tile {
+  margin: 0;
+  padding: 6px 2px 18px 2px;
+}
+#dash.neo-dock .dash-separator {
+  width: 1px;
+  margin: 0 4px 12px 4px;
+}
+#dash.neo-dock.neo-dock-extended .dash-item-container .show-apps,
+#dash.neo-dock.neo-dock-extended .dash-item-container .overview-tile {
+  padding: 6px 2px 6px 2px;
+}
+#dash.neo-dock.neo-dock-extended .dash-separator {
+  margin: 0 4px;
+}
+
+#dash.neo-dock.neo-dock-extended .dash-background {
+  margin: 0;
+  border-radius: 0;
+}
+#dash.neo-dock.neo-dock-extended .placeholder {
+  margin: 0 2px;
+}
+
+/* Widgets */
+.neo-dock-widget {
+  spacing: 2px;
+}
+.neo-dock-widget-button {
+  padding: 6px;
+  transition-duration: 100ms;
+}
+.neo-dock-widget-button:hover,
+.neo-dock-widget-button:focus {
+  background-color: rgba(127, 127, 127, 0.25);
+}
+.neo-dock-widget-button:active,
+.neo-dock-widget-button:checked {
+  background-color: rgba(127, 127, 127, 0.4);
+}
+.neo-dock-widget-box {
+  spacing: 10px;
+}
+.neo-dock-cover {
+  background-color: rgba(127, 127, 127, 0.25);
+  color: #fafafb;
+}
+.neo-dock-widget-title {
+  color: #fafafb;
+  font-weight: bold;
+}
+.neo-dock-widget-artist {
+  color: rgba(250, 250, 251, 0.7);
+  font-size: 0.9em;
+}
+.neo-dock-visualizer {
+  color: #fafafb;
+}
+.neo-dock-visualizer.accent {
+  color: st-lighten(-st-accent-color, 10%);
+}
+
+.neo-dock-media-button {
+  padding: 8px;
+  border-radius: 999px;
+  color: #fafafb;
+}
+.neo-dock-media-button StIcon {
+  icon-size: 16px;
+}
+.neo-dock-media-button:hover,
+.neo-dock-media-button:focus {
+  background-color: rgba(127, 127, 127, 0.3);
+}
+.neo-dock-media-button:active {
+  background-color: rgba(127, 127, 127, 0.5);
+}
+
+.neo-dock-music-menu .neo-dock-media-button {
+  color: inherit;
+}
+.neo-dock-music-menu .neo-dock-media-button.primary {
+  padding: 12px;
+  background-color: rgba(127, 127, 127, 0.25);
+}
+.neo-dock-music-menu .neo-dock-media-button.primary:hover {
+  background-color: rgba(127, 127, 127, 0.45);
+}
+.neo-dock-music-menu .neo-dock-media-button:checked {
+  color: -st-accent-color;
+}
+.neo-dock-menu-row {
+  width: 300px;
+  spacing: 10px;
+}
+.neo-dock-menu-row.neo-dock-menu-header {
+  spacing: 14px;
+}
+.neo-dock-menu-row.neo-dock-menu-controls {
+  width: auto;
+  spacing: 4px;
+}
+.neo-dock-menu-title {
+  font-weight: bold;
+}
+.neo-dock-menu-artist,
+.neo-dock-menu-time {
+  font-size: 0.9em;
+}
+.neo-dock-menu-time {
+  font-feature-settings: "tnum";
+}
