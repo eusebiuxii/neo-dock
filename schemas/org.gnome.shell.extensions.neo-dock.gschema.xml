@@ -285,11 +285,11 @@
       <summary>How often the visualizer is redrawn</summary>
     </key>
     <key name="music-click" enum="org.gnome.shell.extensions.neo-dock.music-click">
-      <default>'menu'</default>
+      <default>'play-pause'</default>
       <summary>Left click action</summary>
     </key>
     <key name="music-right-click" enum="org.gnome.shell.extensions.neo-dock.music-click">
-      <default>'play-pause'</default>
+      <default>'menu'</default>
       <summary>Right click action</summary>
     </key>
     <key name="music-middle-click" enum="org.gnome.shell.extensions.neo-dock.music-click">

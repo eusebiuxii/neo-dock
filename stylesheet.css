@@ -146,6 +146,10 @@
   background-color: rgba(127, 127, 127, 0.5);
 }
 
+/* As far from the dock as the dock is from the screen edge. */
+.popup-menu-boxpointer.neo-dock-music-menu {
+  -boxpointer-gap: 12px;
+}
 .neo-dock-music-menu .neo-dock-media-button {
   color: inherit;
 }

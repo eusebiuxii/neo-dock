@@ -13,7 +13,7 @@ overview, where it takes the place of GNOME's dash.
 - Works with Blur My Shell (use its Dash settings)
 
 Requires GNOME 51. The visualizer needs [cava](https://github.com/karlstav/cava),
-and `pactl` to listen to a single app.
+and `pactl` to listen to a single app. On Fedora: `sudo dnf install cava`.
 
 ## Install
 
