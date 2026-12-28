@@ -3,9 +3,11 @@ import GLib from 'gi://GLib';
 
 import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {ExtensionState} from 'resource:///org/gnome/shell/misc/extensionUtils.js';
+import {getLoginManager} from 'resource:///org/gnome/shell/misc/loginManager.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {Dock} from './lib/dock.js';
+import {ErrorReporter} from './lib/errors.js';
 import {OverviewIntegration} from './lib/overview.js';
 import {WIDGETS} from './lib/widgets/index.js';
 
@@ -25,13 +27,24 @@ const LIVE_KEYS = new Set([
     'apps-button-return', 'click-action', 'scroll-action', 'show-delay', 'hide-delay', 'animation-time',
 ]);
 
+const RETRY_DELAY_MS = 1000;
+const MAX_RETRIES = 5;
+
 export default class NeoDockExtension extends Extension {
     enable() {
+        // GNOME disables extensions while the screen is locked, and does not wait for
+        // one round to finish before the next, so either call may come twice in a row.
+        if (this._settings)
+            this.disable();
+
         this._settings = this.getSettings();
         this._docks = [];
         this._rebuildId = 0;
         this._widgetRebuildId = 0;
+        this._retryId = 0;
+        this._retries = 0;
         this._notified = false;
+        this._errors = new ErrorReporter(() => this._startAfresh());
 
         this._settings.connectObject('changed', (_settings, key) => {
             if (APPEARANCE_KEYS.has(key))
@@ -46,7 +59,14 @@ export default class NeoDockExtension extends Extension {
                 // Also emitted when nothing changed, for one while logging in.
                 if (this._monitorsKey !== this._describeMonitors())
                     this._queueRebuild();
+                else
+                    this._refreshDocks();
             }, this);
+        this._loginManager = getLoginManager();
+        this._loginManager.connectObject('prepare-for-sleep', (_manager, aboutToSuspend) => {
+            if (!aboutToSuspend)
+                this._refreshDocks();
+        }, this);
         Main.extensionManager.connectObject('extension-state-changed', (_manager, extension) => {
             // Merely being installed also counts as a change, so check what it means.
             if (OTHER_DOCKS.includes(extension.uuid) && this._otherDock !== this._findOtherDock())
@@ -56,8 +76,13 @@ export default class NeoDockExtension extends Extension {
         this._rebuild(true);
     }
 
+    // An error in here would keep GNOME from enabling the extension again on unlock.
     disable() {
+        if (!this._settings)
+            return;
         this._settings.disconnectObject(this);
+        this._loginManager.disconnectObject(this);
+        this._loginManager = null;
         Main.layoutManager.disconnectObject(this);
         Main.extensionManager.disconnectObject(this);
         if (this._rebuildId)
@@ -66,16 +91,43 @@ export default class NeoDockExtension extends Extension {
         if (this._widgetRebuildId)
             GLib.source_remove(this._widgetRebuildId);
         this._widgetRebuildId = 0;
+        this._cancelRetry();
         this._destroyDocks();
+        this._errors.clear();
+        this._errors = null;
         this._docks = null;
         this._settings = null;
     }
 
     _destroyDocks() {
-        this._overview?.destroy();
+        const old = [this._overview, ...this._docks];
         this._overview = null;
-        this._docks.forEach(dock => dock.destroy());
         this._docks = [];
+        for (const object of old) {
+            try {
+                object?.destroy();
+            } catch (error) {
+                this._errors.report(error);
+            }
+        }
+    }
+
+    /** Puts right whatever the docks may have missed while the screen was off. */
+    _refreshDocks() {
+        this._docks.forEach(dock => dock.refresh());
+    }
+
+    // The button in the notifications about problems.
+    _startAfresh() {
+        this._errors.clear();
+        this._retries = 0;
+        this._queueRebuild();
+    }
+
+    _cancelRetry() {
+        if (this._retryId)
+            GLib.source_remove(this._retryId);
+        this._retryId = 0;
     }
 
     _queueRebuild() {
@@ -98,6 +150,31 @@ export default class NeoDockExtension extends Extension {
     }
 
     _rebuild(slideIn = false) {
+        this._cancelRetry();
+        try {
+            this._buildDocks(slideIn);
+            // It worked after all, so there is nothing left to do for the user.
+            if (this._retries > 0)
+                this._errors.clear();
+            this._retries = 0;
+        } catch (error) {
+            // Monitors come and go while waking up, so this may work in a moment.
+            this._destroyDocks();
+            this._errors.report(error);
+            // Makes the next change of the monitors count, whatever it is.
+            this._monitorsKey = null;
+            if (this._retries++ >= MAX_RETRIES) {
+                this._retries = 0;
+                return;
+            }
+            this._retryId = GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, RETRY_DELAY_MS, () => {
+                this._retryId = 0;
+                this._rebuild(slideIn);
+            });
+        }
+    }
+
+    _buildDocks(slideIn) {
         this._destroyDocks();
         this._monitorsKey = this._describeMonitors();
 
@@ -112,12 +189,23 @@ export default class NeoDockExtension extends Extension {
         }
         this._notified = false;
 
-        this._docks = this._pickMonitors().map(
-            monitor => new Dock(this._settings, monitor, {
-                slideIn, openPreferences: () => this.openPreferences(),
+        // One by one, so that the finished ones are cleaned up if a later one fails.
+        for (const monitor of this._pickMonitors()) {
+            this._docks.push(new Dock(this._settings, monitor, {
+                slideIn,
+                openPreferences: () => this.openPreferences(),
+                onError: (error, widgetName) => this._errors?.report(error, widgetName),
+                onNotice: (...notice) => this._errors?.notify(...notice),
             }));
-        if (this._docks.length > 0)
+        }
+        if (this._docks.length === 0)
+            return;
+        try {
             this._overview = new OverviewIntegration(this._docks);
+        } catch (error) {
+            // The dock itself works without it.
+            this._errors.report(error);
+        }
     }
 
     _findOtherDock() {
