@@ -49,7 +49,7 @@ export default class NeoDockExtension extends Extension {
         this._settings.connectObject('changed', (_settings, key) => {
             if (APPEARANCE_KEYS.has(key))
                 this._docks.forEach(dock => dock.syncAppearance());
-            else if (WIDGETS.some(({prefix}) => key.startsWith(prefix)))
+            else if (key === 'widgets-main-only' || WIDGETS.some(({prefix}) => key.startsWith(prefix)))
                 this._queueWidgetRebuild();
             else if (!LIVE_KEYS.has(key))
                 this._queueRebuild();
@@ -190,8 +190,12 @@ export default class NeoDockExtension extends Extension {
         this._notified = false;
 
         // One by one, so that the finished ones are cleaned up if a later one fails.
-        for (const monitor of this._pickMonitors()) {
+        const monitors = this._pickMonitors();
+        for (const monitor of monitors) {
             this._docks.push(new Dock(this._settings, monitor, {
+                // A dock that is the only one is the main one, wherever it is.
+                isMain: monitors.length === 1 ||
+                    monitor.index === Main.layoutManager.primaryIndex,
                 slideIn,
                 openPreferences: () => this.openPreferences(),
                 onError: (error, widgetName) => this._errors?.report(error, widgetName),

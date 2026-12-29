@@ -92,6 +92,18 @@
   margin: 0 2px;
 }
 
+/* On screens too narrow for even the smallest icons with their usual spacing. */
+#dash.neo-dock.neo-dock-compact .dash-item-container .show-apps,
+#dash.neo-dock.neo-dock-compact .dash-item-container .overview-tile {
+  padding-left: 0;
+  padding-right: 0;
+}
+#dash.neo-dock.neo-dock-compact .dash-item-container .show-apps .overview-icon,
+#dash.neo-dock.neo-dock-compact .dash-item-container .overview-tile .overview-icon {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
 /* Widgets */
 .neo-dock-widget {
   spacing: 2px;

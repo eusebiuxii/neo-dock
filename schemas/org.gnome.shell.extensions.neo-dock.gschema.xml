@@ -94,8 +94,8 @@
     </key>
     <key name="length-limit" type="d">
       <range min="0.3" max="1.0"/>
-      <default>0.9</default>
-      <summary>Largest share of the screen edge the dock may cover</summary>
+      <default>1.0</default>
+      <summary>Largest share of each screen's edge the dock may cover</summary>
     </key>
     <key name="extend" type="b">
       <default>false</default>
@@ -219,6 +219,11 @@
       <range min="0" max="48"/>
       <default>22</default>
       <summary>Corner radius of the dock</summary>
+    </key>
+
+    <key name="widgets-main-only" type="b">
+      <default>true</default>
+      <summary>With a dock on every monitor, only show widgets on the primary one</summary>
     </key>
 
     <key name="music-enabled" type="b">

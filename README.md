@@ -6,6 +6,7 @@ overview, where it takes the place of GNOME's dash.
 - Pinned and running apps, drag to pin and reorder, drop on the app grid button to unpin
 - Hides when a window covers it, always hides, or always stays
 - At the bottom of the screen, on one or all monitors
+- Fits every monitor on its own: icons only shrink where the screen is too narrow
 - Follows the shell theme, with optional custom opacity and colour
 - Squircle or round corners that follow the curve of the icons inside
 - Music widget: album cover, visualizer, optional title and buttons, and a

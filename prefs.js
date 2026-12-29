@@ -36,7 +36,7 @@ export default class NeoDockPreferences extends ExtensionPreferences {
 
         const size = addGroup(page, _('Size'));
         size.add(spinRow(settings, 'icon-size', _('Icon size'), 16, 128, 4,
-            _('Icons shrink on their own when the dock runs out of space')));
+            _('Icons shrink on each screen where the dock runs out of space')));
         const limit = percentRow(settings, 'length-limit', _('Length limit'), 30);
         settings.bind('extend', limit, 'sensitive',
             Gio.SettingsBindFlags.GET | Gio.SettingsBindFlags.INVERT_BOOLEAN);
@@ -174,6 +174,13 @@ export default class NeoDockPreferences extends ExtensionPreferences {
         const page = new Adw.PreferencesPage({
             title: _('Widgets'), icon_name: 'application-x-addon-symbolic',
         });
+        // Applies to all widgets.
+        const place = addGroup(page, null);
+        const mainOnly = switchRow(settings, 'widgets-main-only', _('Main monitor only'),
+            _('When the dock is on all monitors, only show widgets on the primary one'));
+        settings.bind('all-monitors', mainOnly, 'sensitive', Gio.SettingsBindFlags.GET);
+        place.add(mainOnly);
+
         const list = addGroup(page, null, _('Widgets sit at the end of the dock.'));
         for (const widget of widgetPages()) {
             const row = new Adw.ActionRow({
